@@ -4,7 +4,7 @@
 
 AlphaX Company Hub is a separate Frappe app for ERPNext **v15 and v16**. It adds a company switcher to the desk, defaults every new transaction to the selected company, shows each company only the workspaces mapped to it, and enforces data isolation server-side with standard ERPNext User Permissions. It makes no changes to Frappe or ERPNext core.
 
-Version 1.2.0 · Neotec Integrated Solutions · Proprietary
+Version 1.2.1 · Neotec Integrated Solutions · Proprietary
 
 ---
 

@@ -66,7 +66,7 @@
 				const on = r.name === active;
 				return `<button type="button" class="chub-item ${on ? "active" : ""}" data-company="${esc(r.name)}">
 					<span class="chub-dot" style="background:${esc(r.color || "var(--gray-400, #a0aec0)")}"></span>
-					<span class="chub-item-label">${esc((is_rtl() && r.name_ar) || r.name)}</span>
+					<span class="chub-item-label" dir="auto">${esc((is_rtl() && r.name_ar) || r.name)}</span>
 					${r.abbr ? `<span class="chub-abbr">${esc(r.abbr)}</span>` : ""}
 					${on ? `<span class="chub-check">✓</span>` : ""}
 				</button>`;
@@ -77,7 +77,7 @@
 			? `<div class="chub-sep"></div>
 			   <button type="button" class="chub-item ${c.is_group_view ? "active" : ""}" data-company="${esc(c.group_key)}">
 					<span class="chub-dot" style="background:var(--purple-500, #7c3aed)"></span>
-					<span class="chub-item-label">${__("All Companies (Group View)")}</span>
+					<span class="chub-item-label" dir="auto">${__("All Companies (Group View)")}</span>
 					${c.is_group_view ? `<span class="chub-check">✓</span>` : ""}
 			   </button>`
 			: "";
@@ -88,7 +88,7 @@
 					.map(
 						(d) => `<button type="button" class="chub-dim" data-dim="${esc(d.dimension)}">
 							<span class="chub-dim-label">${esc(__(d.label))}</span>
-							<span class="chub-dim-value ${d.mode === "All" ? "muted" : ""}">${esc(H.dim_summary(d))}</span>
+							<span dir="auto" class="chub-dim-value ${d.mode === "All" ? "muted" : ""}">${esc(H.dim_summary(d))}</span>
 						</button>`
 					)
 					.join("")}`
@@ -101,7 +101,7 @@
 						const here = st.name === c.current_site;
 						return `<button type="button" class="chub-site ${here ? "active" : ""}" data-url="${esc(here ? "" : st.open_url)}">
 							<i class="chub-site-ico">${here ? "●" : "↗"}</i>
-							<span class="chub-item-label">${esc(st.label)}</span>
+							<span class="chub-item-label" dir="auto">${esc(st.label)}</span>
 							${st.is_hub ? `<span class="chub-abbr">${__("Hub")}</span>` : ""}
 						</button>`;
 					})
@@ -123,7 +123,7 @@
 		return `<div id="${ROOT_ID}" class="chub-root" dir="${is_rtl() ? "rtl" : "ltr"}">
 			<button type="button" class="chub-toggle" aria-haspopup="true" aria-expanded="false" title="${esc(__("Switch company"))}">
 				<span class="chub-dot" style="background:${esc(H.company_color(active))}"></span>
-				<span class="chub-current">${esc(H.company_label(active))}${(c.sites || []).length > 1 && c.site_label ? ` <span class="chub-site-tag">· ${esc(c.site_label)}</span>` : ""}</span>
+				<span class="chub-current" dir="auto">${esc(H.company_label(active))}${(c.sites || []).length > 1 && c.site_label ? ` <span class="chub-site-tag">· ${esc(c.site_label)}</span>` : ""}</span>
 				<svg class="chub-caret" width="10" height="10" viewBox="0 0 10 10"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
 			</button>
 			<div class="chub-menu" role="menu">

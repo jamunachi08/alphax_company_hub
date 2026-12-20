@@ -82,3 +82,5 @@ html.chub-group-view .chub-toggle { border-color: var(--purple-500, #7c3aed); }
 .chub-dim-label { color: var(--text-muted, #6c7680); font-size: 12px; white-space: nowrap; }
 .chub-dim-value { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 170px; }
 .chub-dim-value.muted { color: var(--text-muted, #6c7680); font-weight: 400; }
+/* mixed Arabic/English names: truncate at the logical end of each name, not its start */
+.chub-current, .chub-item-label, .chub-dim-value { unicode-bidi: plaintext; text-align: start; }

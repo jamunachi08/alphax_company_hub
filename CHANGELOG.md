@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 - 2026-12-20
+- Fix: long Arabic (or mixed Arabic/English) company and dimension names were truncated at their start in the switcher; they now read from the beginning and are cut at the end
+- Verified in a real browser on Frappe v15: the switcher sits before the notification bell and Help menu at widths of 1000-1560 px without hiding them
+
 ## 1.2.0 - 2026-12-15
 Working-context dimensions: Cost Center, Branch, Department, Project, and every ERPNext accounting dimension.
 - Company Hub Settings → **Working Context Dimensions**: per dimension, choose which modes users may pick (Single / Multiple / All), the default mode, whether it defaults on new transactions, and whether it is enforced with User Permissions
